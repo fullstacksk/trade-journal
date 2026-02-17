@@ -1,4 +1,10 @@
-import { createContext, useReducer, useContext, ReactNode } from "react";
+import {
+  createContext,
+  useReducer,
+  useContext,
+  ReactNode,
+  useEffect,
+} from "react";
 import {
   JournalState,
   LEG_TYPE_ENUM,
@@ -6,7 +12,7 @@ import {
   TradeLeg,
 } from "../types/trade";
 import { tradeReducer } from "./tradeReducer";
-import { mockTrades } from "../mockTradeData";
+import { tardeStorage } from "./tradeStorage";
 
 interface TradeContextValue {
   state: JournalState;
@@ -24,7 +30,7 @@ interface TradeContextValue {
 const TradeContext = createContext<TradeContextValue | undefined>(undefined);
 
 const initialState: JournalState = {
-  trades: mockTrades,
+  trades: tardeStorage.loadTrades(),
 };
 
 interface ProviderProps {
@@ -33,6 +39,9 @@ interface ProviderProps {
 
 export const TradeProvider = ({ children }: ProviderProps) => {
   const [state, dispatch] = useReducer(tradeReducer, initialState);
+  useEffect(() => {
+    tardeStorage.saveTrades(state.trades);
+  }, [state]);
 
   const createDraftLeg = (): TradeLeg => ({
     leg_id: crypto.randomUUID(),

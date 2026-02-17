@@ -15,7 +15,6 @@ export const LegRow = ({ leg, symbol, tradeId, legType }: LegRowProps) => {
     (field: "price" | "quantity") =>
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const value = Number(e.target.value);
-
       if (Number.isNaN(value)) return;
 
       updateLeg(tradeId, leg.leg_id, legType, field, value);
