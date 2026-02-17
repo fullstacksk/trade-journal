@@ -1,4 +1,10 @@
-import { JournalState, Trade, TradeAction } from "../types/trade";
+import {
+  JournalState,
+  LEG_TYPE_ENUM,
+  Trade,
+  TradeAction,
+  TradeLeg,
+} from "../types/trade";
 
 /**
  *
@@ -38,6 +44,32 @@ export function tradeReducer(
           ...trade,
           sell: [...trade.sell, action.payload],
         })),
+      };
+    case "UPDATE_LEG":
+      return {
+        ...state,
+        trades: state.trades.map((trade) => {
+          if (trade.trade_id !== action.tradeId) return trade;
+
+          const updateLegArray = (legs: TradeLeg[]) =>
+            legs.map((leg) =>
+              leg.leg_id === action.legId
+                ? { ...leg, [action.field]: action.value }
+                : leg,
+            );
+
+          return {
+            ...trade,
+            buy:
+              action.legType === LEG_TYPE_ENUM.BUY
+                ? updateLegArray(trade.buy)
+                : trade.buy,
+            sell:
+              action.legType === LEG_TYPE_ENUM.SELL
+                ? updateLegArray(trade.sell)
+                : trade.sell,
+          };
+        }),
       };
 
     default:

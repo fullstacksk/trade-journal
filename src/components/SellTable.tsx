@@ -1,5 +1,5 @@
 import { useTradeContext } from "../state/TradeContext";
-import { Trade } from "../types/trade";
+import { LEG_TYPE_ENUM, Trade } from "../types/trade";
 import { AddLegButton } from "./AddLegButton";
 import { LegRow } from "./LegRow";
 
@@ -13,7 +13,13 @@ export const SellTable = ({ trade }: SellTableProps) => {
     <>
       <div>
         {trade.sell.map((leg) => (
-          <LegRow key={leg.leg_id} leg={leg} symbol={trade.symbol} />
+          <LegRow
+            key={leg.leg_id}
+            leg={leg}
+            symbol={trade.symbol}
+            tradeId={trade.trade_id}
+            legType={LEG_TYPE_ENUM.SELL}
+          />
         ))}
       </div>
 

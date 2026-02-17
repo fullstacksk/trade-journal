@@ -1,5 +1,10 @@
 import { createContext, useReducer, useContext, ReactNode } from "react";
-import { JournalState, TRADE_TYPE_ENUM, TradeLeg } from "../types/trade";
+import {
+  JournalState,
+  LEG_TYPE_ENUM,
+  TRADE_TYPE_ENUM,
+  TradeLeg,
+} from "../types/trade";
 import { tradeReducer } from "./tradeReducer";
 import { mockTrades } from "../mockTradeData";
 
@@ -7,6 +12,13 @@ interface TradeContextValue {
   state: JournalState;
   addBuyLeg: (tradeId: string) => void;
   addSellLeg: (tradeId: string) => void;
+  updateLeg: (
+    tradeId: string,
+    legId: string,
+    legType: LEG_TYPE_ENUM,
+    field: "price" | "quantity",
+    value: number,
+  ) => void;
 }
 
 const TradeContext = createContext<TradeContextValue | undefined>(undefined);
@@ -17,7 +29,6 @@ const initialState: JournalState = {
 
 interface ProviderProps {
   children: ReactNode;
-  // initialTrades: JournalState["trades"];
 }
 
 export const TradeProvider = ({ children }: ProviderProps) => {
@@ -50,12 +61,30 @@ export const TradeProvider = ({ children }: ProviderProps) => {
     });
   };
 
+  const updateLeg = (
+    tradeId: string,
+    legId: string,
+    legType: LEG_TYPE_ENUM,
+    field: "price" | "quantity",
+    value: number,
+  ) => {
+    dispatch({
+      type: TRADE_TYPE_ENUM.UPDATE_LEG,
+      tradeId,
+      legId,
+      legType,
+      field,
+      value,
+    });
+  };
+
   return (
     <TradeContext.Provider
       value={{
         state,
         addBuyLeg,
         addSellLeg,
+        updateLeg,
       }}
     >
       {children}
