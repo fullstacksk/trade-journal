@@ -1,13 +1,14 @@
 
 import './App.css'
 import {TradeJournal} from './components/TradeJournal'
-import { mockTrades } from './mockTradeData'
+import { TradeProvider } from './state/TradeContext'
 
 function App() {
  
-  return <div className="flex justify-center items-center h-screen">
-    <TradeJournal trades={mockTrades} />
-  </div>
+  return (
+    <TradeProvider>
+      <TradeJournal />
+    </TradeProvider>);
 }
 
 export default App

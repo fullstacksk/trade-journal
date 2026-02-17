@@ -1,3 +1,4 @@
+import { useTradeContext } from "../state/TradeContext";
 import { Trade } from "../types/trade";
 import { AddLegButton } from "./AddLegButton";
 import { LegRow } from "./LegRow";
@@ -7,6 +8,7 @@ interface BuyTableProps {
 }
 
 export const BuyTable = ({ trade }: BuyTableProps) => {
+  const { addBuyLeg } = useTradeContext();
   return (
     <>
       <div>
@@ -16,7 +18,11 @@ export const BuyTable = ({ trade }: BuyTableProps) => {
       </div>
 
       <div className="flex mt-4 justify-center mb-2">
-        <AddLegButton label="+ Buy" disabled={trade.status === "CLOSED"} />
+        <AddLegButton
+          label="+ Buy"
+          disabled={trade.status === "CLOSED"}
+          onClick={() => addBuyLeg(trade.trade_id)}
+        />
       </div>
     </>
   );
