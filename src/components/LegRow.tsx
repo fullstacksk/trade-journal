@@ -28,14 +28,14 @@ export const LegRow = ({ leg, symbol, tradeId, legType }: LegRowProps) => {
         type="number"
         value={leg.price}
         onChange={handleChange("price")}
-        className="bg-transparent text-center outline-none border border-transparent focus:border-zinc-700 rounded px-1"
+        className="bg-transparent text-center outline-none border border-transparent rounded hover:border-zinc-700  focus:border-zinc-700 px-1 [&::-webkit-outer-spin-button]:hidden [&::-webkit-inner-spin-button]:hidden"
       />
 
       <input
         type="number"
         value={leg.quantity}
         onChange={handleChange("quantity")}
-        className="bg-transparent text-center outline-none border border-transparent focus:border-zinc-700 rounded px-1"
+        className="bg-transparent text-center outline-none border border-transparent rounded hover:border-zinc-700  focus:border-zinc-700 px-1 [&::-webkit-outer-spin-button]:hidden [&::-webkit-inner-spin-button]:hidden"
       />
       <div>{leg.setup}</div>
       <div>{leg.date ?? "-"}</div>
